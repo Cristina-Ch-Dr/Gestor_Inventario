@@ -1,0 +1,118 @@
+﻿@model Gestor_Inventario.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Panel de Control";
+}
+
+<!-- Fuente Montserrat -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --morado: #8b5cf6;
+        --morado-oscuro: #6d28d9;
+        --azul: #3b82f6;
+        --azul-oscuro: #1e3a8a;
+        --fondo: #0f0f14;
+        --tarjeta: #1a1a22;
+        --texto: #e5e7eb;
+        --texto-secundario: #9ca3af;
+    }
+
+    body {
+        background-color: var(--fondo);
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .card-custom {
+        background: linear-gradient(145deg, var(--tarjeta), #111118);
+        border: 1px solid #2a2a33;
+        border-radius: 14px;
+        transition: transform .2s ease, box-shadow .2s ease;
+        text-align: center; 
+    }
+
+        .card-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+        }
+
+    .titulo-seccion {
+        font-family: 'Montserrat', sans-serif !important;
+        color: var(--morado);
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .valor {
+        font-size: 3.2rem;
+        font-weight: 800;
+        color: var(--azul);
+        margin: 0;
+        padding: 0;
+    }
+
+    .btn-custom {
+        border: 2px solid var(--morado);
+        color: var(--morado);
+        font-weight: 600;
+        transition: .2s ease;
+    }
+
+        .btn-custom:hover {
+            background: var(--morado);
+            color: white;
+            box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+        }
+</style>
+
+<div class="container mt-5">
+
+    <h1 class="titulo-seccion mb-4 text-center">Panel de Control</h1>
+
+    <div class="row g-4">
+
+        <!-- Tarjeta: Total de Productos -->
+        <div class="col-md-6">
+            <div class="card card-custom p-4">
+                <h5 class="text-light">Productos Totales</h5>
+                <p class="valor">@Model.TotalProductos</p>
+                <p class="text-secondary">Cantidad total registrada en el inventario</p>
+            </div>
+        </div>
+
+        <!-- Tarjeta: Stock Bajo -->
+        <div class="col-md-6">
+            <div class="card card-custom p-4">
+                <h5 class="text-light">Productos con Stock Bajo</h5>
+                <p class="valor">@Model.StockBajo</p>
+                <p class="text-secondary">Productos por debajo del stock mínimo</p>
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="border-secondary my-5" />
+
+    <div class="text-center">
+        <h3 class="titulo-seccion">Accesos Rápidos</h3>
+        <p class="text-secondary">Gestiona tu inventario de forma rápida y visual</p>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+
+            <a href="/Producto" class="btn btn-custom btn-lg px-4">
+                Productos
+            </a>
+
+            <a href="/Categoria" class="btn btn-custom btn-lg px-4">
+                Categorías
+            </a>
+
+            <a href="/Proveedor" class="btn btn-custom btn-lg px-4">
+                Proveedores
+            </a>
+
+        </div>
+    </div>
+
+</div>
