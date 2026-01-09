@@ -1,3 +1,4 @@
+using Gestor_Inventario.DAO;
 using Gestor_Inventario.Lib;        // Tu DbManager
 using Gestor_Inventario.Services;   // Tus servicios
 
@@ -9,17 +10,21 @@ namespace Gestor_Inventario {
             // MVC
             builder.Services.AddControllersWithViews();
 
-            // Registrar IConfiguration (NECESARIO para tu DashboardService)
+            // Registro IConfiguration
             builder.Services.AddSingleton<IConfiguration>(builder.Configuration);
 
-            // Registrar DbManager (tu librería externa)
-            builder.Services.AddSingleton<DbManager>();
+            // Registro de DbManager
+            builder.Services.AddScoped<IDbManager, DbManager>(); 
 
-            // Registrar tus servicios
+            // Registro del DAO de productos
+            builder.Services.AddScoped<IDAOProducto, DAOProducto>();
+            // Registro del DAO de categorías
+            builder.Services.AddScoped<IDAOCategoria, DAOCategoria>();
+            // Registro del DAO de proveedores
+            builder.Services.AddScoped<IDAOProveedor, DAOProveedor>();
+
+            // Registro servicios
             builder.Services.AddScoped<DashboardService>();
-            // builder.Services.AddScoped<ProductoService>();
-            // builder.Services.AddScoped<CategoriaService>();
-            // builder.Services.AddScoped<ProveedorService>();
 
             var app = builder.Build();
 

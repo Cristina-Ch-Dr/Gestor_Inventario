@@ -1,25 +1,87 @@
-﻿@model ErrorViewModel
-@{
+﻿@{
     ViewData["Title"] = "Error";
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<style>
+    :root {
+        --morado: #8b5cf6;
+        --morado-oscuro: #6d28d9;
+        --azul: #3b82f6;
+        --fondo: #0f0f14;
+        --tarjeta: #1a1a22;
+        --texto: #e5e7eb;
+        --texto-secundario: #9ca3af;
+    }
 
-@if (Model.ShowRequestId)
-{
-    <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    body {
+        background-color: var(--fondo);
+    }
+
+    .error-container {
+        max-width: 600px;
+        margin: 80px auto;
+        padding: 40px;
+        background: linear-gradient(145deg, var(--tarjeta), #111118);
+        border: 1px solid #2a2a33;
+        border-radius: 16px;
+        text-align: center;
+    }
+
+    .titulo-error {
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size: 2.6rem;
+        font-weight: 900;
+        color: var(--morado);
+        margin-bottom: 20px;
+    }
+
+    .mensaje-error {
+        color: var(--texto-secundario);
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .btn-morado {
+        background-color: var(--morado);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 8px;
+        transition: .2s ease;
+        text-decoration: none;
+    }
+
+    .btn-morado:hover {
+        background-color: var(--morado-oscuro);
+        box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+    }
+
+    .codigo-error {
+        margin-top: 25px;
+        font-size: 0.9rem;
+        color: var(--texto-secundario);
+    }
+</style>
+
+<div class="error-container">
+
+    <h1 class="titulo-error">¡Ups! Algo salió mal</h1>
+
+    <p class="mensaje-error">
+        Ha ocurrido un error inesperado mientras procesábamos tu solicitud.<br />
+        No te preocupes, puedes volver al inicio y continuar usando la aplicación.
     </p>
-}
 
-<h3>Development Mode</h3>
-<p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
-</p>
-<p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
-</p>
+    <a asp-controller="Home" asp-action="Index" class="btn-morado">
+        Volver al Inicio
+    </a>
+
+    @if (ViewData["RequestId"] != null) {
+        <p class="codigo-error">
+            Código de error: <strong>@ViewData["RequestId"]</strong>
+        </p>
+    }
+
+</div>

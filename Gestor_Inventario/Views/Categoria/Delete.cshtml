@@ -1,0 +1,98 @@
+﻿@model Gestor_Inventario.Models.Categoria
+
+@{
+    ViewData["Title"] = "Eliminar Categoría";
+}
+
+<style>
+    :root {
+        --morado: #8b5cf6;
+        --morado-oscuro: #6d28d9;
+        --rojo: #ef4444;
+        --rojo-oscuro: #b91c1c;
+        --fondo: #0f0f14;
+        --tarjeta: #1a1a22;
+        --texto: #e5e7eb;
+        --texto-secundario: #9ca3af;
+    }
+
+    body {
+        background-color: var(--fondo);
+    }
+
+    .titulo-seccion {
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-weight: 900;
+        font-size: 2.4rem;
+        color: var(--morado);
+        letter-spacing: 1px;
+    }
+
+    .card-custom {
+        background: linear-gradient(145deg, var(--tarjeta), #111118);
+        border: 1px solid #2a2a33;
+        border-radius: 14px;
+        padding: 30px;
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .btn-rojo {
+        background-color: var(--rojo);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: .2s ease;
+    }
+
+        .btn-rojo:hover {
+            background-color: var(--rojo-oscuro);
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+        }
+
+    .btn-volver {
+        background-color: #2a2a33;
+        border: none;
+        color: var(--texto);
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: .2s ease;
+    }
+
+        .btn-volver:hover {
+            background-color: #3a3a44;
+        }
+</style>
+
+<div class="container mt-5">
+
+    <h1 class="titulo-seccion mb-4">Eliminar Categoría</h1>
+
+    <div class="card-custom">
+
+        <p class="text-light mb-4">
+            ¿Estás segura de que quieres eliminar esta categoría?
+            <br />
+            Esta acción no se puede deshacer.
+        </p>
+
+        <ul class="text-light">
+            <li><strong>Nombre:</strong> @Model.Nombre</li>
+            <li><strong>Descripción:</strong> @Model.Descripcion</li>
+        </ul>
+
+        <form method="post" asp-action="DeleteConfirmed">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-controller="Categoria" asp-action="Index" class="btn-volver">Cancelar</a>
+                <button type="submit" class="btn-rojo">Eliminar</button>
+            </div>
+        </form>
+
+    </div>
+
+</div>

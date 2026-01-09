@@ -3,10 +3,10 @@ using System.Data;
 
 namespace Gestor_Inventario.Services {
     public class DashboardService {
-        private readonly DbManager _db;
+        private readonly IDbManager _db;
         private readonly string _conn;
 
-        public DashboardService(DbManager db, IConfiguration config) {
+        public DashboardService(IDbManager db, IConfiguration config) {
             _db = db;
             _conn = config.GetConnectionString("DefaultConnection");
         }
