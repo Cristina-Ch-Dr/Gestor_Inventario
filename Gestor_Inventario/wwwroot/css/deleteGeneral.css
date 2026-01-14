@@ -1,0 +1,24 @@
+﻿.btn-rojo {
+    background-color: var(--rojo);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: .2s ease;
+}
+
+    .btn-rojo:hover {
+        background-color: var(--rojo-oscuro);
+        box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+    }
+
+.alert-error {
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--rojo);
+    color: var(--texto);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}

@@ -1,0 +1,35 @@
+﻿label {
+    color: var(--texto);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.input-custom {
+    background-color: #1a1a22;
+    border: 1px solid #2a2a33;
+    color: var(--texto);
+    padding: 10px 14px;
+    border-radius: 8px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+    .input-custom:focus {
+        outline: none;
+        border-color: var(--morado);
+        box-shadow: 0 0 6px rgba(139, 92, 246, 0.4);
+    }
+
+.btn-volver {
+    background-color: #2a2a33;
+    border: none;
+    color: var(--texto);
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: .2s ease;
+}
+
+    .btn-volver:hover {
+        background-color: #3a3a44;
+    }

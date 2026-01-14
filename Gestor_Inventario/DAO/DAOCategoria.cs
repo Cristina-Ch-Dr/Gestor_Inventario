@@ -124,5 +124,27 @@ namespace Gestor_Inventario.DAO {
                 parameters
             );
         }
+        // ============================
+        // COMPROBAR USO EN PRODUCTOS
+        // ============================
+        public async Task<bool> TieneProductosAsync(int categoriaId) {
+            bool enUso = false;
+
+            var parameters = new List<SqlParameter>
+            {
+                new SqlParameter("@Id", categoriaId)
+            };
+
+            await _db.ExecuteQueryAsync(
+                ConnString,
+                CommandType.Text,
+                "SELECT TOP 1 1 FROM Producto WHERE CategoriaId = @Id",
+                parameters,
+                reader => { enUso = true; }
+            );
+
+            return enUso;
+        }
+
     }
 }

@@ -1,54 +1,99 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Gestor_Inventario.Models;
+using Gestor_Inventario.DAO;
 
 namespace Gestor_Inventario.Controllers {
     public class ProveedorController : Controller {
-        // GET: /Proveedor
-        public IActionResult Index() {
-            // De momento no hay datos reales
-            var proveedores = new List<Proveedor>();
+        private readonly IDAOProveedor _daoProveedor;
+
+        public ProveedorController(IDAOProveedor daoProveedor) {
+            _daoProveedor = daoProveedor;
+        }
+
+        // ============================
+        // INDEX
+        // ============================
+        public async Task<IActionResult> Index() {
+            var proveedores = await _daoProveedor.GetAllAsync();
             return View(proveedores);
         }
 
-        // GET: /Proveedor/Create
+        // ============================
+        // CREATE (GET)
+        // ============================
+        [HttpGet]
         public IActionResult Create() {
             return View();
         }
 
-        // POST: /Proveedor/Create
+        // ============================
+        // CREATE (POST)
+        // ============================
         [HttpPost]
-        public IActionResult Create(Proveedor proveedor) {
-            // Más adelante guardarás en la BD
+        public async Task<IActionResult> Create(Proveedor proveedor) {
+            if (!ModelState.IsValid)
+                return View(proveedor);
 
-            // TempData["Mensaje"] = "Proveedor agregado correctamente";
-
-            return RedirectToAction("Index");
+            await _daoProveedor.InsertAsync(proveedor);
+            return RedirectToAction(nameof(Index));
         }
 
-        // GET: /Proveedor/Edit/5
-        public IActionResult Edit(int id) {
-            // De momento devolvemos un proveedor vacío
-            var proveedor = new Proveedor { Id = id };
+        // ============================
+        // EDIT (GET)
+        // ============================
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id) {
+            var proveedor = await _daoProveedor.GetByIdAsync(id);
+
+            if (proveedor == null)
+                return NotFound();
+
             return View(proveedor);
         }
 
-        // POST: /Proveedor/Edit
+        // ============================
+        // EDIT (POST)
+        // ============================
         [HttpPost]
-        public IActionResult Edit(Proveedor proveedor) {
-            // Más adelante actualizarás en la BD
+        public async Task<IActionResult> Edit(Proveedor proveedor) {
+            if (!ModelState.IsValid)
+                return View(proveedor);
 
-            // TempData["Mensaje"] = "Proveedor actualizado correctamente";
-
-            return RedirectToAction("Index");
+            await _daoProveedor.UpdateAsync(proveedor);
+            return RedirectToAction(nameof(Index));
         }
 
-        // GET: /Proveedor/Delete/5
-        public IActionResult Delete(int id) {
-            // Más adelante borrarás en la BD
+        // ============================
+        // DELETE (GET) — Confirmación
+        // ============================
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id) {
+            var proveedor = await _daoProveedor.GetByIdAsync(id);
+            if (proveedor == null)
+                return NotFound();
 
-            // TempData["Mensaje"] = "Proveedor eliminado correctamente";
+            bool enUso = await _daoProveedor.TieneProductosAsync(id);
 
-            return RedirectToAction("Index");
+            if (enUso) {
+                ViewBag.EnUso = true;
+                return View("Delete", proveedor);
+            }
+
+            return View(proveedor);
         }
+
+
+        // ============================
+        // DELETE (POST)
+        // ============================
+        [HttpPost]
+        public async Task<IActionResult> DeleteConfirmed(int id) {
+            if (await _daoProveedor.TieneProductosAsync(id))
+                return RedirectToAction(nameof(Index));
+
+            await _daoProveedor.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

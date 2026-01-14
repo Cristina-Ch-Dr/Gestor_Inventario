@@ -58,19 +58,30 @@ namespace Gestor_Inventario.Controllers {
         [HttpGet]
         public async Task<IActionResult> Delete(int id) {
             var categoria = await _daoCategoria.GetByIdAsync(id);
-
             if (categoria == null)
                 return NotFound();
+
+            bool enUso = await _daoCategoria.TieneProductosAsync(id);
+
+            if (enUso) {
+                ViewBag.EnUso = true;
+                return View("Delete", categoria);
+            }
 
             return View(categoria);
         }
 
+
         // POST: /Categoria/DeleteConfirmed
         [HttpPost]
         public async Task<IActionResult> DeleteConfirmed(int id) {
+            if (await _daoCategoria.TieneProductosAsync(id))
+                return RedirectToAction(nameof(Index));
+
             await _daoCategoria.DeleteAsync(id);
             return RedirectToAction(nameof(Index));
         }
+
     }
 }
 

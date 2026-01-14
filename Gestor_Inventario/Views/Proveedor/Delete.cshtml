@@ -1,0 +1,52 @@
+﻿@model Gestor_Inventario.Models.Proveedor
+
+@{
+    ViewData["Title"] = "Eliminar Proveedor";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/deleteGeneral.css" />
+}
+
+<div class="container mt-5">
+
+    <h1 class="titulo-seccion mb-4">Eliminar Proveedor</h1>
+
+    @if (ViewBag.EnUso == true) {
+        <div class="alert alert-danger mt-3">
+            Este proveedor no se puede eliminar porque está siendo usado por uno o más productos.
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <a asp-action="Index" class="btn-volver">Volver</a>
+        </div>
+
+        return;
+    }
+
+    <div class="card-custom">
+
+        <p class="text-light mb-4">
+            ¿Estás segura de que quieres eliminar este proveedor?
+            <br />
+            Esta acción no se puede deshacer.
+        </p>
+
+        <ul class="text-light">
+            <li><strong>Nombre:</strong> @Model.Nombre</li>
+            <li><strong>Teléfono:</strong> @Model.Telefono</li>
+            <li><strong>Email:</strong> @Model.Email</li>
+        </ul>
+
+        <form method="post" asp-action="DeleteConfirmed">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-controller="Proveedor" asp-action="Index" class="btn-volver">Cancelar</a>
+                <button type="submit" class="btn-rojo">Eliminar</button>
+            </div>
+        </form>
+
+    </div>
+
+</div>

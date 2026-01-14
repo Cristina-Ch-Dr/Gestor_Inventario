@@ -1,0 +1,63 @@
+﻿.buscador {
+    background-color: #1a1a22;
+    border: 1px solid #2a2a33;
+    color: var(--texto);
+    padding: 10px 14px;
+    border-radius: 8px;
+    width: 350px;
+}
+
+    .buscador:focus {
+        outline: none;
+        border-color: var(--morado);
+        box-shadow: 0 0 6px rgba(139, 92, 246, 0.4);
+    }
+
+table {
+    color: var(--texto);
+}
+
+thead {
+    background-color: #1f1f27;
+}
+
+th {
+    font-weight: 700;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+tr:hover {
+    background-color: #262631;
+}
+
+.acciones .btn {
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.btn-editar {
+    color: var(--azul);
+    border: 1px solid var(--azul);
+}
+
+    .btn-editar:hover {
+        background-color: var(--azul);
+        color: white;
+    }
+
+.btn-eliminar {
+    color: #ef4444;
+    border: 1px solid #ef4444;
+}
+
+    .btn-eliminar:hover {
+        background-color: #ef4444;
+        color: white;
+    }

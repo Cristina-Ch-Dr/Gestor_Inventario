@@ -15,10 +15,18 @@ namespace Gestor_Inventario.Controllers {
             _daoProveedor = daoProveedor; }
 
         // GET: /Producto
-        public async Task<IActionResult> Index() {
-            List<Producto> productos = await _daoProducto.GetAllAsync();
+        public async Task<IActionResult> Index(string? search) {
+            var productos = await _daoProducto.GetAllAsync();
+
+            if (!string.IsNullOrWhiteSpace(search)) {
+                productos = productos
+                    .Where(p => p.Nombre.Contains(search, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
             return View(productos);
         }
+
 
         // GET: /Producto/Create        
         public async Task<IActionResult> Create() {
